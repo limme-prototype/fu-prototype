@@ -1,4 +1,5 @@
 import { Geist_Mono, Inter, Source_Serif_4 } from "next/font/google"
+import { NuqsAdapter } from "nuqs/adapters/next/app"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -30,11 +31,13 @@ export default function RootLayout({
       className={cn("antialiased", fontMono.variable, "font-sans", inter.variable, sourceSerif.variable)}
     >
       <body>
-        <ThemeProvider>
-          <LocaleProvider>
-            <TooltipProvider>{children}</TooltipProvider>
-          </LocaleProvider>
-        </ThemeProvider>
+        <NuqsAdapter>
+          <ThemeProvider>
+            <LocaleProvider>
+              <TooltipProvider>{children}</TooltipProvider>
+            </LocaleProvider>
+          </ThemeProvider>
+        </NuqsAdapter>
       </body>
     </html>
   )

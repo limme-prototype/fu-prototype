@@ -6,4 +6,4 @@ export const DOCTOR = {
   ordreBody: "Ordre des Médecins du Sénégal",
   city: "Dakar",
   initials: "AD",
-}
+} as const

@@ -12,10 +12,10 @@ import { TypeaheadInput } from "@/components/doctor/typeahead-input"
 export function DiagnosisPicker({
   diags,
   onChange,
-}: {
+}: Readonly<{
   diags: DiagnosisRef[]
   onChange: (diags: DiagnosisRef[]) => void
-}) {
+}>) {
   const { t } = useLocale()
   const [query, setQuery] = React.useState("")
   const chosen = new Set(diags.map((d) => d.code))
@@ -27,6 +27,7 @@ export function DiagnosisPicker({
         value={query}
         onChange={setQuery}
         options={available}
+        maxLength={200}
         clearOnSelect
         placeholder={t("consultation.diagSearchPh")}
         emptyLabel={t("consultation.diagNoMatch")}

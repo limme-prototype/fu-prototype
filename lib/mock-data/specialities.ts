@@ -1,6 +1,6 @@
 import type { SpecialityRef } from "@/lib/types"
 
-export const SPECIALITIES: SpecialityRef[] = [
+export const SPECIALITIES: readonly SpecialityRef[] = [
   { fr: "Cardiologie", en: "Cardiology", mvp: true },
   { fr: "Dermatologie", en: "Dermatology", mvp: true },
   { fr: "Endocrinologie", en: "Endocrinology", mvp: true },

@@ -6,7 +6,7 @@ import { toast } from "sonner"
 
 import { cn } from "@/lib/utils"
 import { useLocale } from "@/lib/i18n/provider"
-import { PATIENTS } from "@/lib/mock-data/patients"
+import { usePatients } from "@/lib/data/patients"
 import type { Patient, PatientDocument } from "@/lib/types"
 import { Topbar } from "@/components/doctor/topbar"
 import { PatientList } from "@/components/doctor/patients/patient-list"
@@ -16,13 +16,14 @@ import { NewPatientDialog } from "@/components/doctor/patients/new-patient-dialo
 function PatientsPageInner() {
   const { t } = useLocale()
   const searchParams = useSearchParams()
-  const [patients, setPatients] = React.useState<Patient[]>(PATIENTS)
+  const initialPatients = usePatients()
+  const [patients, setPatients] = React.useState<Patient[]>(() => [...initialPatients])
   const [search, setSearch] = React.useState("")
   const deepLinked = searchParams.get("patient") !== null
   const [selectedId, setSelectedId] = React.useState<string | null>(() => {
     const name = searchParams.get("patient")
-    const found = name ? PATIENTS.find((p) => p.name === decodeURIComponent(name)) : undefined
-    return (found ?? PATIENTS[0])?.id ?? null
+    const found = name ? initialPatients.find((p) => p.name === decodeURIComponent(name)) : undefined
+    return (found ?? initialPatients[0])?.id ?? null
   })
   // On narrow viewports the list and record are two panes, not a stacked column —
   // this tracks which one is showing (both always render on lg+).

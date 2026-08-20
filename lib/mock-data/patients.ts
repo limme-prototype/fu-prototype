@@ -1,6 +1,6 @@
 import type { Patient } from "@/lib/types"
 
-export const ALLERGENS: string[] = [
+export const ALLERGENS: readonly string[] = [
   "Pénicilline",
   "Amoxicilline",
   "AINS",
@@ -17,7 +17,7 @@ export const ALLERGENS: string[] = [
   "Acariens",
 ]
 
-export const CONDITIONS: string[] = [
+export const CONDITIONS: readonly string[] = [
   "Hypertension artérielle (HTA)",
   "Diabète type 2",
   "Diabète type 1",
@@ -36,7 +36,7 @@ export const CONDITIONS: string[] = [
   "Dépression",
 ]
 
-export const RELATIONS: string[] = [
+export const RELATIONS: readonly string[] = [
   "Père",
   "Mère",
   "Frère",
@@ -48,7 +48,7 @@ export const RELATIONS: string[] = [
   "Autre",
 ]
 
-export const PATIENTS: Patient[] = [
+export const PATIENTS: readonly Patient[] = [
   {
     id: "p1",
     ini: "MD",

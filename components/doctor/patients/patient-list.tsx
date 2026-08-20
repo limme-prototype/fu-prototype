@@ -17,19 +17,19 @@ export function PatientList({
   onSelect,
   search,
   onSearchChange,
-}: {
+}: Readonly<{
   patients: Patient[]
   selectedId: string | null
   onSelect: (id: string) => void
   search: string
   onSearchChange: (value: string) => void
-}) {
+}>) {
   const { t } = useLocale()
 
   const filtered = patients.filter((p) => {
     const q = search.trim().toLowerCase()
     if (!q) return true
-    return (p.name + " " + p.email).toLowerCase().includes(q)
+    return (p.name + " " + (p.email ?? "")).toLowerCase().includes(q)
   })
 
   return (

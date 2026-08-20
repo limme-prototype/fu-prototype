@@ -7,7 +7,7 @@ import { useLocale } from "@/lib/i18n/provider"
 import { Topbar } from "@/components/doctor/topbar"
 import { Button } from "@/components/ui/button"
 
-export function PlaceholderPage({ title }: { title: string }) {
+export function PlaceholderPage({ title }: Readonly<{ title: string }>) {
   const { t } = useLocale()
 
   return (

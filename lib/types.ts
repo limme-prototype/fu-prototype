@@ -43,17 +43,17 @@ export type Patient = {
   firstName?: string
   lastName?: string
   name: string
-  email: string
+  email?: string
   sex: Sex
   dob?: string
   age?: number
   manual?: boolean
   last: string
   lastMotif: string
-  next: string
-  nextMotif: string
-  phone: string
-  blood: string
+  next?: string
+  nextMotif?: string
+  phone?: string
+  blood?: string
   allergies: Allergy[]
   ant: Antecedent[]
   family: FamilyHistory[]
@@ -82,6 +82,21 @@ export type RxLine = { med: string; poso: string; duree: string }
 export type LaboLine = { name: string }
 export type ImgLine = { name: string; region?: string }
 export type RefLine = { spec: string; reason?: string }
+
+export type AppointmentNature = "consultation" | "domicile"
+export type AppointmentStatus = "confirmed" | "cancelled"
+
+export type Appointment = {
+  id: string
+  patientId: string
+  date: string
+  start: string
+  end: string
+  motif: string
+  nature: AppointmentNature
+  status: AppointmentStatus
+  note?: string
+}
 
 export type ConsultationDraft = {
   note: {

@@ -2,7 +2,7 @@ import type { MedicationRef } from "@/lib/types"
 
 // Référentiel de médicaments (sous-ensemble de démo, DCI + dosage + forme).
 // V2 : API officielle — OMS (liste des médicaments essentiels / DCI-ATC) ou SNOMED CT.
-export const MEDICATIONS: MedicationRef[] = [
+export const MEDICATIONS: readonly MedicationRef[] = [
   { dci: "Paracétamol", dose: "500 mg", form: "comprimé" },
   { dci: "Paracétamol", dose: "1 g", form: "comprimé" },
   { dci: "Paracétamol", dose: "125 mg", form: "suppositoire" },

@@ -48,3 +48,20 @@ export function formatDateShort(iso: string, locale: "fr" | "en") {
     return iso
   }
 }
+
+export function formatWeekdayLong(iso: string, locale: "fr" | "en") {
+  try {
+    return new Date(iso + "T00:00:00").toLocaleDateString(locale === "en" ? "en-GB" : "fr-FR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    })
+  } catch {
+    return iso
+  }
+}
+
+export function todayIso() {
+  const d = new Date()
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0")
+}

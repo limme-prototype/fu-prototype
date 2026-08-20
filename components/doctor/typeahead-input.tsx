@@ -25,11 +25,12 @@ export function TypeaheadInput<T>({
   clearOnSelect = false,
   className,
   inputClassName,
-}: {
+  maxLength,
+}: Readonly<{
   value: string
   onChange: (value: string) => void
   onSelect: (item: T) => void
-  options: T[]
+  options: readonly T[]
   filter: (query: string, item: T) => boolean
   getKey: (item: T) => string
   renderItem: (item: T) => React.ReactNode
@@ -38,7 +39,8 @@ export function TypeaheadInput<T>({
   clearOnSelect?: boolean
   className?: string
   inputClassName?: string
-}) {
+  maxLength?: number
+}>) {
   const [open, setOpen] = React.useState(false)
   const query = value.trim().toLowerCase()
   const results = React.useMemo(
@@ -52,6 +54,7 @@ export function TypeaheadInput<T>({
         <Input
           value={value}
           placeholder={placeholder}
+          maxLength={maxLength}
           className={cn(inputClassName)}
           onFocus={() => setOpen(true)}
           onChange={(e) => {

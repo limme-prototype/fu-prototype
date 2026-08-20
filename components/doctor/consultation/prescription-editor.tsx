@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Plus, Trash2, Pill, FlaskConical, ScanLine, UserRoundSearch } from "lucide-react"
+import { Plus, Trash2, Pill, FlaskConical, ScanLine, UserRoundSearch, TriangleAlert } from "lucide-react"
 
 import { useLocale } from "@/lib/i18n/provider"
 import type { ConsultationDraft, ImgLine, LaboLine, RefLine, RxLine } from "@/lib/types"
@@ -18,10 +18,10 @@ import { TypeaheadInput } from "@/components/doctor/typeahead-input"
 export function PrescriptionEditor({
   draft,
   onChange,
-}: {
+}: Readonly<{
   draft: ConsultationDraft
   onChange: (draft: ConsultationDraft) => void
-}) {
+}>) {
   const { t } = useLocale()
 
   const rxCount = draft.rx.filter((r) => r.med.trim()).length
@@ -45,10 +45,12 @@ export function PrescriptionEditor({
             <p className="mb-3 text-xs text-muted-foreground">{t("consultation.rxRef")}</p>
             <div className="flex flex-col gap-2">
               {draft.rx.map((r, i) => (
-                <div key={i} className="flex flex-col gap-2 sm:flex-row sm:items-start">
+                <div key={i} className="flex flex-col gap-1">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
                   <TypeaheadInput
                     className="sm:flex-1"
                     inputClassName="w-full"
+                    maxLength={200}
                     value={r.med}
                     onChange={(v) => {
                       const next = [...draft.rx]
@@ -75,6 +77,7 @@ export function PrescriptionEditor({
                   <Input
                     className="sm:w-40"
                     placeholder={t("consultation.rxPoso")}
+                    maxLength={100}
                     value={r.poso}
                     onChange={(e) => {
                       const next = [...draft.rx]
@@ -85,6 +88,7 @@ export function PrescriptionEditor({
                   <Input
                     className="sm:w-32"
                     placeholder={t("consultation.rxDuree")}
+                    maxLength={50}
                     value={r.duree}
                     onChange={(e) => {
                       const next = [...draft.rx]
@@ -93,6 +97,12 @@ export function PrescriptionEditor({
                     }}
                   />
                   <RemoveRow onClick={() => setRx(draft.rx.length > 1 ? draft.rx.filter((_, j) => j !== i) : [{ med: "", poso: "", duree: "" }])} />
+                </div>
+                {r.med.trim() && (!r.poso.trim() || !r.duree.trim()) && (
+                  <p className="flex items-center gap-1.5 text-xs text-warning">
+                    <TriangleAlert className="size-3.5 shrink-0" /> {t("consultation.rxIncompleteWarning")}
+                  </p>
+                )}
                 </div>
               ))}
               <AddRow label={t("consultation.rxAdd")} onClick={() => setRx([...draft.rx, { med: "", poso: "", duree: "" }])} />
@@ -110,6 +120,7 @@ export function PrescriptionEditor({
                   <TypeaheadInput
                     className="flex-1"
                     inputClassName="w-full"
+                    maxLength={200}
                     value={r.name}
                     onChange={(v) => {
                       const next = [...draft.labo]
@@ -146,6 +157,7 @@ export function PrescriptionEditor({
                   <TypeaheadInput
                     className="sm:flex-1"
                     inputClassName="w-full"
+                    maxLength={200}
                     value={r.name}
                     onChange={(v) => {
                       const next = [...draft.img]
@@ -167,6 +179,7 @@ export function PrescriptionEditor({
                   <Input
                     className="sm:w-48"
                     placeholder={t("consultation.imgRegionPh")}
+                    maxLength={100}
                     value={r.region ?? ""}
                     onChange={(e) => {
                       const next = [...draft.img]
@@ -188,7 +201,8 @@ export function PrescriptionEditor({
             <p className="mb-3 text-xs text-muted-foreground">{t("consultation.refRef")}</p>
             <div className="flex flex-col gap-2">
               {draft.ref.map((r, i) => (
-                <div key={i} className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                <div key={i} className="flex flex-col gap-1">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                   <Select
                     value={r.spec || undefined}
                     onValueChange={(v) => {
@@ -211,6 +225,7 @@ export function PrescriptionEditor({
                   <Input
                     className="sm:flex-1"
                     placeholder={t("consultation.refReasonPh")}
+                    maxLength={300}
                     value={r.reason ?? ""}
                     onChange={(e) => {
                       const next = [...draft.ref]
@@ -219,6 +234,12 @@ export function PrescriptionEditor({
                     }}
                   />
                   <RemoveRow onClick={() => setRef(draft.ref.filter((_, j) => j !== i))} />
+                </div>
+                {r.spec && !(r.reason ?? "").trim() && (
+                  <p className="flex items-center gap-1.5 text-xs text-warning">
+                    <TriangleAlert className="size-3.5 shrink-0" /> {t("consultation.refIncompleteWarning")}
+                  </p>
+                )}
                 </div>
               ))}
               <AddRow label={t("consultation.refAdd")} onClick={() => setRef([...draft.ref, { spec: "", reason: "" }])} />
@@ -234,11 +255,11 @@ function SectionTrigger({
   icon: Icon,
   label,
   count,
-}: {
+}: Readonly<{
   icon: React.ComponentType<{ className?: string }>
   label: string
   count: number
-}) {
+}>) {
   return (
     <AccordionTrigger className="items-center px-4 py-3 hover:no-underline">
       <span className="flex items-center gap-2.5">
@@ -254,7 +275,7 @@ function SectionTrigger({
   )
 }
 
-function AddRow({ label, onClick }: { label: string; onClick: () => void }) {
+function AddRow({ label, onClick }: Readonly<{ label: string; onClick: () => void }>) {
   return (
     <Button type="button" variant="ghost" size="sm" className="w-fit text-primary" onClick={onClick}>
       <Plus /> {label}
@@ -262,7 +283,7 @@ function AddRow({ label, onClick }: { label: string; onClick: () => void }) {
   )
 }
 
-function RemoveRow({ onClick }: { onClick: () => void }) {
+function RemoveRow({ onClick }: Readonly<{ onClick: () => void }>) {
   const { t } = useLocale()
   return (
     <Button

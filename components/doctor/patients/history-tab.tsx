@@ -5,7 +5,7 @@ import type { Patient } from "@/lib/types"
 import { formatDateShort } from "@/lib/patient-utils"
 import { Badge } from "@/components/ui/badge"
 
-export function HistoryTab({ patient }: { patient: Patient }) {
+export function HistoryTab({ patient }: Readonly<{ patient: Patient }>) {
   const { t, locale } = useLocale()
 
   if (!patient.consults.length) {

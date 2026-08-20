@@ -7,10 +7,10 @@ import { LocaleToggle } from "@/components/doctor/locale-toggle"
 export function Topbar({
   title,
   action,
-}: {
+}: Readonly<{
   title: string
   action?: React.ReactNode
-}) {
+}>) {
   return (
     <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-card/95 px-4 backdrop-blur supports-backdrop-filter:bg-card/80 sm:px-6">
       <SidebarTrigger className="-ml-1.5" />

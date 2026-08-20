@@ -1,5 +1,5 @@
 // Référentiels de démonstration (V2 : LOINC pour la biologie, référentiel imagerie à confirmer)
-export const LAB_REF: string[] = [
+export const LAB_REF: readonly string[] = [
   "Numération formule sanguine (NFS)",
   "Glycémie à jeun",
   "Hémoglobine glyquée (HbA1c)",
@@ -17,7 +17,7 @@ export const LAB_REF: string[] = [
   "Ferritinémie",
 ]
 
-export const IMG_REF: string[] = [
+export const IMG_REF: readonly string[] = [
   "Radiographie thoracique",
   "Radiographie osseuse",
   "Échographie abdominale",

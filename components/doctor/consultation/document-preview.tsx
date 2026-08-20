@@ -11,7 +11,7 @@ import { formatDateLong } from "@/lib/patient-utils"
 
 const TODAY = "2026-07-10"
 
-function Empty({ children }: { children: React.ReactNode }) {
+function Empty({ children }: Readonly<{ children: React.ReactNode }>) {
   return <span className="text-muted-foreground/60 italic">{children}</span>
 }
 
@@ -40,7 +40,7 @@ function Letterhead() {
   )
 }
 
-function DocMeta({ patient }: { patient: string }) {
+function DocMeta({ patient }: Readonly<{ patient: string }>) {
   const { t } = useLocale()
   return (
     <div className="mt-4 mb-5 flex items-baseline justify-between text-sm">
@@ -67,13 +67,13 @@ function DocSignature() {
   )
 }
 
-function DocTitle({ children }: { children: React.ReactNode }) {
+function DocTitle({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <div className="text-center font-serif text-base font-semibold tracking-wide text-foreground uppercase">{children}</div>
   )
 }
 
-function DocSection({ label, children }: { label: string; children: React.ReactNode }) {
+function DocSection({ label, children }: Readonly<{ label: string; children: React.ReactNode }>) {
   return (
     <div className="mb-3.5">
       <div className="text-xs font-semibold tracking-wide text-primary uppercase">{label}</div>
@@ -87,12 +87,12 @@ export function DocumentPreview({
   tab,
   draft,
   className,
-}: {
+}: Readonly<{
   patientName: string
   tab: "note" | "presc"
   draft: ConsultationDraft
   className?: string
-}) {
+}>) {
   const { t } = useLocale()
 
   if (tab === "note") {

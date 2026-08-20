@@ -16,13 +16,13 @@ export function CreatableCombobox({
   options,
   placeholder,
   className,
-}: {
+}: Readonly<{
   value: string
   onChange: (value: string) => void
-  options: string[]
+  options: readonly string[]
   placeholder?: string
   className?: string
-}) {
+}>) {
   const { t } = useLocale()
   const [open, setOpen] = React.useState(false)
   const [query, setQuery] = React.useState("")

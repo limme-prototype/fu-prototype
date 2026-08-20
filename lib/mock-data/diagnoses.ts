@@ -2,7 +2,7 @@ import type { DiagnosisRef } from "@/lib/types"
 
 // Référentiel de diagnostics codifiés (sous-ensemble de démo).
 // V2 : appel à une API officielle — WHO ICD (CIM-10/11) ou SNOMED CT.
-export const DIAGNOSES: DiagnosisRef[] = [
+export const DIAGNOSES: readonly DiagnosisRef[] = [
   { code: "J00", label: "Rhinopharyngite aiguë (rhume banal)" },
   { code: "J02.9", label: "Pharyngite aiguë, sans précision" },
   { code: "J03.9", label: "Amygdalite aiguë, sans précision" },

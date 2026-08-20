@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 import { useLocale } from "@/lib/i18n/provider"
 import type { Allergy } from "@/lib/types"
 
-export function AllergySafetyBanner({ allergies, className }: { allergies: Allergy[]; className?: string }) {
+export function AllergySafetyBanner({ allergies, className }: Readonly<{ allergies: Allergy[]; className?: string }>) {
   const { t } = useLocale()
   if (!allergies.length) return null
 

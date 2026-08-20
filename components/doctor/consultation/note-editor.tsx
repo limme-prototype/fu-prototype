@@ -11,10 +11,10 @@ import { DiagnosisPicker } from "@/components/doctor/consultation/diagnosis-pick
 export function NoteEditor({
   draft,
   onChange,
-}: {
+}: Readonly<{
   draft: ConsultationDraft
   onChange: (draft: ConsultationDraft) => void
-}) {
+}>) {
   const { t } = useLocale()
 
   return (
@@ -26,6 +26,7 @@ export function NoteEditor({
         <Input
           id="c-motif"
           value={draft.note.motif}
+          maxLength={200}
           onChange={(e) => onChange({ ...draft, note: { ...draft.note, motif: e.target.value } })}
         />
       </div>
@@ -36,6 +37,7 @@ export function NoteEditor({
           id="c-exam"
           rows={4}
           value={draft.note.exam}
+          maxLength={2000}
           onChange={(e) => onChange({ ...draft, note: { ...draft.note, exam: e.target.value } })}
         />
       </div>
@@ -56,6 +58,7 @@ export function NoteEditor({
           id="c-cat"
           rows={3}
           value={draft.note.cat}
+          maxLength={2000}
           onChange={(e) => onChange({ ...draft, note: { ...draft.note, cat: e.target.value } })}
         />
       </div>

@@ -7,6 +7,7 @@ import { ArrowLeft, NotebookPen } from "lucide-react"
 import { useLocale } from "@/lib/i18n/provider"
 import type { Patient, PatientDocument } from "@/lib/types"
 import { ageOf } from "@/lib/patient-utils"
+import { serializeConsultationParams } from "@/lib/params/consultation-params"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -25,12 +26,12 @@ export function PatientRecord({
   onBack,
   onUpdate,
   onUpdateDoc,
-}: {
+}: Readonly<{
   patient: Patient
   onBack?: () => void
   onUpdate: (patch: Partial<Patient>) => void
   onUpdateDoc: (index: number, patch: Partial<PatientDocument>) => void
-}) {
+}>) {
   const { t } = useLocale()
   const age = ageOf(patient)
   const pending = patient.docs.filter((d) => d.st === "pending").length
@@ -64,7 +65,7 @@ export function PatientRecord({
         </div>
         <Button asChild>
           <Link
-            href={`/consultation?patient=${encodeURIComponent(patient.name)}&from=records`}
+            href={serializeConsultationParams("/patients/consultation", { patient: patient.name, from: "records" })}
             aria-label={t("patients.documentConsult")}
           >
             <NotebookPen /> <span className="hidden sm:inline">{t("patients.documentConsult")}</span>
@@ -127,7 +128,7 @@ export function PatientRecord({
   )
 }
 
-function CountBadge({ n }: { n: number }) {
+function CountBadge({ n }: Readonly<{ n: number }>) {
   return (
     <Badge variant="outline" className="ml-1 bg-muted text-muted-foreground">
       {n}

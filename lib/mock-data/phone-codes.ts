@@ -1,6 +1,6 @@
 export type PhoneCode = { dial: string; flag: string; len: number }
 
-export const PHONE_CODES: PhoneCode[] = [
+export const PHONE_CODES: readonly PhoneCode[] = [
   { dial: "+221", flag: "🇸🇳", len: 9 },
   { dial: "+225", flag: "🇨🇮", len: 10 },
   { dial: "+223", flag: "🇲🇱", len: 8 },

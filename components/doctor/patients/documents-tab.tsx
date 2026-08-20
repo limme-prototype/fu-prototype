@@ -21,10 +21,10 @@ const DOC_ICON: Record<DocType, React.ComponentType<{ className?: string }>> = {
 export function DocumentsTab({
   patient,
   onUpdateDoc,
-}: {
+}: Readonly<{
   patient: Patient
   onUpdateDoc: (index: number, patch: Partial<PatientDocument>) => void
-}) {
+}>) {
   const { t } = useLocale()
   const [refusingIndex, setRefusingIndex] = React.useState<number | null>(null)
   const [reason, setReason] = React.useState("")

@@ -1,24 +1,29 @@
 "use client"
 
 import * as React from "react"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
 import { Pen, Lock, ShieldCheck, UserPen } from "lucide-react"
 
 import { useLocale } from "@/lib/i18n/provider"
-import type { Patient, Sex } from "@/lib/types"
+import type { Patient } from "@/lib/types"
 import { ageOf, formatDateLong } from "@/lib/patient-utils"
-import { PHONE_CODES, splitPhone } from "@/lib/mock-data/phone-codes"
+import { splitPhone } from "@/lib/mock-data/phone-codes"
+import { personalInfoSchema, PATIENT_EMAIL_MAX_LENGTH, type PersonalInfoFormValues } from "@/lib/schemas/patient-contact"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { SelectItem } from "@/components/ui/select"
+import { RhfTextField } from "@/components/doctor/forms/rhf-text-field"
+import { RhfSelectField } from "@/components/doctor/forms/rhf-select-field"
+import { RhfPhoneField } from "@/components/doctor/forms/rhf-phone-field"
 
 export function PersonalInfoTab({
   patient,
   onSave,
-}: {
+}: Readonly<{
   patient: Patient
   onSave: (patch: Partial<Patient>) => void
-}) {
+}>) {
   const { t, locale } = useLocale()
   const [editing, setEditing] = React.useState(false)
 
@@ -90,84 +95,93 @@ function PersonalInfoEdit({
   patient,
   onCancel,
   onSave,
-}: {
+}: Readonly<{
   patient: Patient
   onCancel: () => void
   onSave: (patch: Partial<Patient>) => void
-}) {
+}>) {
   const { t } = useLocale()
-  const initial = splitPhone(patient.phone)
-  const [cc, setCc] = React.useState(initial.cc)
-  const [local, setLocal] = React.useState(initial.local)
-  const [email, setEmail] = React.useState(patient.email)
-  const [dob, setDob] = React.useState(patient.dob ?? "")
-  const [sex, setSex] = React.useState<Sex>(patient.sex)
-  const [error, setError] = React.useState("")
+  const initialPhone = splitPhone(patient.phone ?? "")
 
-  const save = () => {
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setError(t("patients.newPatientDialog.errEmail"))
-    if (dob && new Date(dob + "T00:00:00") > new Date()) return setError(t("patients.newPatientDialog.errDob"))
-    if (local) {
-      const codeInfo = PHONE_CODES.find((c) => c.dial === cc)
-      const digits = local.replace(/\D/g, "")
-      if (codeInfo ? digits.length !== codeInfo.len : digits.length < 6) return setError(t("patients.newPatientDialog.errPhone"))
-    }
-    onSave({ phone: local ? `${cc} ${local}` : "", email, dob, sex })
-  }
+  const {
+    control,
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<PersonalInfoFormValues>({
+    resolver: zodResolver(personalInfoSchema),
+    defaultValues: {
+      phoneCc: initialPhone.cc,
+      phoneLocal: initialPhone.local,
+      email: patient.email ?? "",
+      dob: patient.dob ?? "",
+      sex: patient.sex,
+    },
+  })
+
+  const errorText = (key?: string, vars?: Record<string, string>) =>
+    key ? t(`patients.newPatientDialog.${key}`, vars) : undefined
+
+  const onSubmit = handleSubmit((values) => {
+    onSave({
+      phone: values.phoneLocal ? `${values.phoneCc} ${values.phoneLocal}` : undefined,
+      email: values.email || undefined,
+      dob: values.dob || undefined,
+      sex: values.sex,
+    })
+  })
 
   return (
-    <div>
-      <h3 className="mb-4 border-b border-border pb-3 text-xs font-bold tracking-wide text-primary uppercase">
+    <form onSubmit={onSubmit} className="flex max-w-md flex-col gap-4">
+      <h3 className="border-b border-border pb-3 text-xs font-bold tracking-wide text-primary uppercase">
         {t("patients.perso.title")}
       </h3>
 
-      <FieldLabel>{t("patients.perso.phone")}</FieldLabel>
-      <div className="mb-4 flex max-w-md gap-2">
-        <Select value={cc} onValueChange={setCc}>
-          <SelectTrigger className="w-28 shrink-0">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {PHONE_CODES.map((c) => (
-              <SelectItem key={c.dial} value={c.dial}>
-                {c.flag} {c.dial}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Input value={local} onChange={(e) => setLocal(e.target.value)} type="tel" />
-      </div>
+      <RhfPhoneField
+        control={control}
+        ccName="phoneCc"
+        localName="phoneLocal"
+        label={t("patients.perso.phone")}
+        error={errorText(errors.phoneLocal?.message)}
+      />
 
-      <FieldLabel>{t("patients.perso.email")}</FieldLabel>
-      <Input className="mb-4 max-w-md" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+      <RhfTextField
+        label={t("patients.perso.email")}
+        registration={register("email")}
+        error={errorText(errors.email?.message, { max: String(PATIENT_EMAIL_MAX_LENGTH) })}
+        type="email"
+        maxLength={PATIENT_EMAIL_MAX_LENGTH}
+      />
 
-      <FieldLabel>{t("patients.perso.dob")}</FieldLabel>
-      <Input className="mb-4 max-w-56" type="date" value={dob} onChange={(e) => setDob(e.target.value)} />
+      <RhfTextField
+        className="max-w-56"
+        label={t("patients.perso.dob")}
+        registration={register("dob")}
+        error={errorText(errors.dob?.message)}
+        type="date"
+      />
 
-      <FieldLabel>{t("patients.perso.sex")}</FieldLabel>
-      <Select value={sex} onValueChange={(v: Sex) => setSex(v)}>
-        <SelectTrigger className="mb-2 max-w-56">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="F">{t("patients.perso.sexFemale")}</SelectItem>
-          <SelectItem value="M">{t("patients.perso.sexMale")}</SelectItem>
-        </SelectContent>
-      </Select>
+      <RhfSelectField
+        control={control}
+        name="sex"
+        label={t("patients.perso.sex")}
+        triggerClassName="max-w-56"
+      >
+        <SelectItem value="F">{t("patients.perso.sexFemale")}</SelectItem>
+        <SelectItem value="M">{t("patients.perso.sexMale")}</SelectItem>
+      </RhfSelectField>
 
-      {error && <p className="mt-2 text-xs text-destructive">{error}</p>}
-
-      <div className="mt-5 flex justify-end gap-2">
-        <Button variant="ghost" onClick={onCancel}>
+      <div className="mt-1 flex justify-end gap-2">
+        <Button type="button" variant="ghost" onClick={onCancel}>
           {t("common.cancel")}
         </Button>
-        <Button onClick={save}>{t("common.save")}</Button>
+        <Button type="submit">{t("common.save")}</Button>
       </div>
-    </div>
+    </form>
   )
 }
 
-function Row({ label, children }: { label: string; children: React.ReactNode }) {
+function Row({ label, children }: Readonly<{ label: string; children: React.ReactNode }>) {
   return (
     <div className="flex flex-col gap-0.5 border-b border-border/70 py-2 last:border-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
       <dt className="shrink-0 text-muted-foreground">{label}</dt>
@@ -176,10 +190,6 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   )
 }
 
-function Muted({ children }: { children: React.ReactNode }) {
+function Muted({ children }: Readonly<{ children: React.ReactNode }>) {
   return <span className="text-muted-foreground">{children}</span>
-}
-
-function FieldLabel({ children }: { children: React.ReactNode }) {
-  return <div className="mb-1.5 text-xs font-semibold tracking-wide text-primary uppercase">{children}</div>
 }
